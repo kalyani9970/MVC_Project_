@@ -1,0 +1,25 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.14.36518.9 d17.14
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Blood_Donation_System", "Blood_Donation_System\Blood_Donation_System.csproj", "{DF3A0442-E2DC-4DF8-93AA-3017D57036BD}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{DF3A0442-E2DC-4DF8-93AA-3017D57036BD}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{DF3A0442-E2DC-4DF8-93AA-3017D57036BD}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{DF3A0442-E2DC-4DF8-93AA-3017D57036BD}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{DF3A0442-E2DC-4DF8-93AA-3017D57036BD}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C7FA8647-0FFD-445A-9B43-3BBB6D4C4E1F}
+	EndGlobalSection
+EndGlobal

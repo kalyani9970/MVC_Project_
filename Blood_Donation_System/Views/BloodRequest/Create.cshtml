@@ -1,0 +1,69 @@
+﻿@model Blood_Donation_System.Models.BloodRequest
+@{
+    ViewData["Title"] = "New Blood Request";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-plus-circle me-2 text-danger"></i>Submit Blood Request</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Back
+    </a>
+</div>
+<div class="card form-card">
+    <div class="card-header">
+        <i class="fas fa-file-medical me-2"></i> Blood Request Form
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Create" method="post">
+            @Html.AntiForgeryToken()
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="PatientName" class="form-label"></label>
+                    <input asp-for="PatientName" class="form-control" placeholder="Patient full name" />
+                    <span asp-validation-for="PatientName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="BloodType" class="form-label"></label>
+                    <select asp-for="BloodType" class="form-select">
+                        <option value="">Select...</option>
+                        @foreach (var bt in ViewBag.BloodTypes as List<string>)
+                        {
+                            <option value="@bt">@bt</option>
+                        }
+                    </select>
+                    <span asp-validation-for="BloodType" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="UnitsRequired" class="form-label"></label>
+                    <input asp-for="UnitsRequired" class="form-control" type="number" min="1" max="20" />
+                    <span asp-validation-for="UnitsRequired" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="HospitalName" class="form-label"></label>
+                    <input asp-for="HospitalName" class="form-control" placeholder="Hospital name" />
+                    <span asp-validation-for="HospitalName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="ContactNumber" class="form-label"></label>
+                    <input asp-for="ContactNumber" class="form-control" placeholder="Contact number" />
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-12">
+                    <label asp-for="Notes" class="form-label">Additional Notes (optional)</label>
+                    <textarea asp-for="Notes" class="form-control" rows="3" placeholder="Any urgent information..."></textarea>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-blood px-4">
+                    <i class="fas fa-paper-plane me-2"></i> Submit Request
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}

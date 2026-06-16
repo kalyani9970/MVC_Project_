@@ -1,0 +1,110 @@
+﻿@model List<Blood_Donation_System.Models.BloodRequest>
+@{
+    ViewData["Title"] = "Blood Requests";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-file-medical me-2 text-danger"></i>Blood Requests</h2>
+    <a asp-action="Create" class="btn btn-blood">
+        <i class="fas fa-plus me-2"></i> New Request
+    </a>
+</div>
+<div class="mb-3 d-flex gap-2 flex-wrap">
+    <a asp-action="Index" class="btn btn-sm @(string.IsNullOrEmpty(ViewBag.StatusFilter as string) ? "btn-blood" : "btn-outline-secondary")">
+        All
+    </a>
+    @foreach (var status in Enum.GetValues<Blood_Donation_System.Models.RequestStatus>())
+    {
+        <a asp-action="Index" asp-route-status="@status"
+           class="btn btn-sm @(ViewBag.StatusFilter == status.ToString() ? "btn-blood" : "btn-outline-secondary")">
+            @status
+        </a>
+    }
+</div>
+<div class="card table-card">
+    <div class="card-header">
+        <i class="fas fa-list me-2 text-danger"></i>
+        Requests <span class="badge bg-secondary ms-1">@Model.Count</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Patient</th>
+                    <th>Blood Type</th>
+                    <th>Units</th>
+                    <th>Hospital</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                    <th>Update Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var req in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@req.Id</td>
+                        <td class="fw-500">@req.PatientName</td>
+                        <td><span class="blood-badge">@req.BloodType</span></td>
+                        <td>@req.UnitsRequired</td>
+                        <td>@req.HospitalName</td>
+                        <td class="text-muted" style="font-size:0.85rem;">
+                            @req.RequestDate.ToString("MMM dd, yyyy")
+                        </td>
+                        <td>
+                            <span class="badge bg-@(req.Status == RequestStatus.Pending ? "warning text-dark" : req.Status == RequestStatus.Approved ? "info" : req.Status == RequestStatus.Fulfilled ? "success" : "danger")">
+                                @req.Status
+                            </span>
+                        </td>
+                        <td>
+                            @if (req.Status != RequestStatus.Fulfilled && req.Status != RequestStatus.Rejected)
+                            {
+                                <div class="d-flex gap-1">
+                                    @if (req.Status == RequestStatus.Pending)
+                                    {
+                                        <form asp-action="UpdateStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@req.Id" />
+                                            <input type="hidden" name="status" value="Approved" />
+                                            <button type="submit" class="btn btn-sm btn-outline-info">Approve</button>
+                                        </form>
+                                    }
+                                    @if (req.Status == RequestStatus.Approved)
+                                    {
+                                        <form asp-action="UpdateStatus" method="post">
+                                            @Html.AntiForgeryToken()
+                                            <input type="hidden" name="id" value="@req.Id" />
+                                            <input type="hidden" name="status" value="Fulfilled" />
+                                            <button type="submit" class="btn btn-sm btn-outline-success">Fulfill</button>
+                                        </form>
+                                    }
+                                    <form asp-action="UpdateStatus" method="post"
+                                          onsubmit="return confirm('Reject this request?')">
+                                        @Html.AntiForgeryToken()
+                                        <input type="hidden" name="id" value="@req.Id" />
+                                        <input type="hidden" name="status" value="Rejected" />
+                                        <button type="submit" class="btn btn-sm btn-outline-danger">Reject</button>
+                                    </form>
+                                </div>
+                            }
+                            else
+                            {
+                                <span class="text-muted small">—</span>
+                            }
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="fas fa-file-medical fa-3x mb-3 d-block"></i>
+                            No requests found.
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

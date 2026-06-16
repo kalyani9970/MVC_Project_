@@ -1,0 +1,120 @@
+﻿@model Blood_Donation_System.Models.DashboardViewModel
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+<div class="row g-4 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="stat-icon red"><i class="fas fa-users"></i></div>
+                <div>
+                    <div class="stat-value">@Model.TotalDonors</div>
+                    <div class="stat-label">Total Donors</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="stat-icon green"><i class="fas fa-user-check"></i></div>
+                <div>
+                    <div class="stat-value">@Model.AvailableDonors</div>
+                    <div class="stat-label">Available Donors</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="stat-icon blue"><i class="fas fa-file-medical"></i></div>
+                <div>
+                    <div class="stat-value">@Model.TotalRequests</div>
+                    <div class="stat-label">Total Requests</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card">
+            <div class="card-body">
+                <div class="stat-icon orange"><i class="fas fa-clock"></i></div>
+                <div>
+                    <div class="stat-value">@Model.PendingRequests</div>
+                    <div class="stat-label">Pending Requests</div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="row g-4 mb-4">
+    <div class="col-12">
+        <div class="card table-card">
+            <div class="card-header d-flex align-items-center justify-content-between">
+                <span><i class="fas fa-boxes me-2 text-danger"></i>Blood Inventory Status</span>
+                <a asp-controller="Inventory" asp-action="Index" class="btn btn-sm btn-blood">
+                    Manage Inventory
+                </a>
+            </div>
+            <div class="card-body p-3">
+                <div class="row g-3">
+                    @foreach (var item in Model.Inventory)
+                    {
+                        <div class="col-md-3 col-6">
+                            <div class="p-3 rounded-3 text-center" style="background:#f8f9fa; border:2px solid @(item.StockStatus == "Available" ? "#27ae60" : item.StockStatus == "Low" ? "#f39c12" : "#c0392b")20;">
+                                <div style="font-size:1.8rem; font-weight:800; color:#2c3e50;">@item.BloodType</div>
+                                <div style="font-size:1.4rem; font-weight:700; color:#444;">@item.AvailableUnits <small style="font-size:0.7rem; color:#888;">units</small></div>
+                                <span class="badge bg-@item.StockBadgeColor mt-1">@item.StockStatus</span>
+                            </div>
+                        </div>
+                    }
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<div class="card table-card">
+    <div class="card-header d-flex align-items-center justify-content-between">
+        <span><i class="fas fa-list me-2 text-danger"></i>Recent Blood Requests</span>
+        <a asp-controller="BloodRequest" asp-action="Create" class="btn btn-sm btn-blood">
+            <i class="fas fa-plus me-1"></i> New Request
+        </a>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>Patient</th>
+                    <th>Blood Type</th>
+                    <th>Units</th>
+                    <th>Hospital</th>
+                    <th>Status</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var req in Model.RecentRequests)
+                {
+                    <tr>
+                        <td class="fw-500">@req.PatientName</td>
+                        <td><span class="blood-badge">@req.BloodType</span></td>
+                        <td>@req.UnitsRequired</td>
+                        <td>@req.HospitalName</td>
+                        <td>
+                            <span class="badge bg-@(req.Status == RequestStatus.Pending ? "warning text-dark" : req.Status == RequestStatus.Approved ? "info" : req.Status == RequestStatus.Fulfilled ? "success" : "danger")">
+                                @req.Status
+                            </span>
+                        </td>
+                        <td class="text-muted" style="font-size:0.85rem;">@req.RequestDate.ToString("MMM dd, yyyy")</td>
+                    </tr>
+                }
+                @if (!Model.RecentRequests.Any())
+                {
+                    <tr><td colspan="6" class="text-center text-muted py-4">No requests yet.</td></tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

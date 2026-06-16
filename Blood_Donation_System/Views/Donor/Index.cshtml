@@ -1,0 +1,113 @@
+﻿@model List<Blood_Donation_System.Models.Donor>
+@{
+    ViewData["Title"] = "Donors";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-users me-2 text-danger"></i>Donor Management</h2>
+    <a asp-action="Create" class="btn btn-blood">
+        <i class="fas fa-user-plus me-2"></i>Register Donor
+    </a>
+</div>
+<div class="card mb-4" style="border:none; border-radius:16px; box-shadow:var(--card-shadow);">
+    <div class="card-body">
+        <form method="get" class="row g-3">
+            <div class="col-md-4">
+                <label class="form-label">Filter by Blood Type</label>
+                <select name="searchBloodType" class="form-select">
+                    <option value="">All Blood Types</option>
+                    @foreach (var bt in ViewBag.BloodTypes as List<string>)
+                    {
+                        <option value="@bt" selected="@(ViewBag.SearchBloodType == bt)">@bt</option>
+                    }
+                </select>
+            </div>
+            <div class="col-md-4">
+                <label class="form-label">Search by City</label>
+                <input type="text" name="searchCity" class="form-control"
+                       placeholder="Enter city..." value="@ViewBag.SearchCity" />
+            </div>
+            <div class="col-md-4 d-flex align-items-end">
+                <button type="submit" class="btn btn-blood me-2">
+                    <i class="fas fa-search me-1"></i> Search
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Clear</a>
+            </div>
+        </form>
+    </div>
+</div>
+<div class="card table-card">
+    <div class="card-header">
+        <i class="fas fa-table me-2 text-danger"></i>
+        All Donors <span class="badge bg-secondary ms-2">@Model.Count</span>
+    </div>
+    <div class="table-responsive">
+        <table class="table table-hover mb-0">
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Name</th>
+                    <th>Age</th>
+                    <th>Blood Type</th>
+                    <th>City</th>
+                    <th>Contact</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+                @foreach (var donor in Model)
+                {
+                    <tr>
+                        <td class="text-muted">@donor.Id</td>
+                        <td class="fw-500">
+                            <i class="fas fa-user-circle text-danger me-2"></i>@donor.FullName
+                        </td>
+                        <td>@donor.Age yrs</td>
+                        <td><span class="blood-badge">@donor.BloodType</span></td>
+                        <td>@donor.City</td>
+                        <td>@donor.ContactNumber</td>
+                        <td>
+                            @if (donor.IsAvailable)
+                            {
+                                <span class="badge bg-success">Available</span>
+                            }
+                            else
+                            {
+                                <span class="badge bg-secondary">Unavailable</span>
+                            }
+                        </td>
+                        <td>
+                            <div class="d-flex gap-1">
+                                <a asp-action="Details" asp-route-id="@donor.Id"
+                                   class="btn btn-sm btn-outline-info" title="Details">
+                                    <i class="fas fa-eye"></i>
+                                </a>
+                                <a asp-action="Edit" asp-route-id="@donor.Id"
+                                   class="btn btn-sm btn-outline-warning" title="Edit">
+                                    <i class="fas fa-edit"></i>
+                                </a>
+                                <form asp-action="Delete" asp-route-id="@donor.Id" method="post"
+                                      onsubmit="return confirm('Delete this donor?')">
+                                    @Html.AntiForgeryToken()
+                                    <button type="submit" class="btn btn-sm btn-outline-danger" title="Delete">
+                                        <i class="fas fa-trash"></i>
+                                    </button>
+                                </form>
+                            </div>
+                        </td>
+                    </tr>
+                }
+                @if (!Model.Any())
+                {
+                    <tr>
+                        <td colspan="8" class="text-center py-5 text-muted">
+                            <i class="fas fa-users fa-3x mb-3 d-block"></i>
+                            No donors found. <a asp-action="Create">Register one!</a>
+                        </td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</div>

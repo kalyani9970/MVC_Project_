@@ -1,0 +1,79 @@
+﻿@model Blood_Donation_System.Models.Donor
+@{
+    ViewData["Title"] = "Edit Donor";
+}
+
+<div class="page-header">
+    <h2><i class="fas fa-edit me-2 text-danger"></i>Edit Donor</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">
+        <i class="fas fa-arrow-left me-1"></i> Back
+    </a>
+</div>
+<div class="card form-card">
+    <div class="card-header">
+        <i class="fas fa-user-edit me-2"></i> Update: @Model.FullName
+    </div>
+    <div class="card-body p-4">
+        <form asp-action="Edit" method="post">
+            @Html.AntiForgeryToken()
+            <input type="hidden" asp-for="Id" />
+            <input type="hidden" asp-for="RegistrationDate" />
+            <div class="row g-3">
+                <div class="col-md-6">
+                    <label asp-for="FullName" class="form-label"></label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="Age" class="form-label"></label>
+                    <input asp-for="Age" class="form-control" type="number" />
+                    <span asp-validation-for="Age" class="text-danger small"></span>
+                </div>
+                <div class="col-md-3">
+                    <label asp-for="BloodType" class="form-label"></label>
+                    <select asp-for="BloodType" class="form-select">
+                        @foreach (var bt in ViewBag.BloodTypes as List<string>)
+                        {
+                            <option value="@bt">@bt</option>
+                        }
+                    </select>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="Email" class="form-label"></label>
+                    <input asp-for="Email" class="form-control" />
+                    <span asp-validation-for="Email" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="ContactNumber" class="form-label"></label>
+                    <input asp-for="ContactNumber" class="form-control" />
+                    <span asp-validation-for="ContactNumber" class="text-danger small"></span>
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="City" class="form-label"></label>
+                    <input asp-for="City" class="form-control" />
+                </div>
+                <div class="col-md-6">
+                    <label asp-for="LastDonationDate" class="form-label"></label>
+                    <input asp-for="LastDonationDate" class="form-control" type="date" />
+                </div>
+                <div class="col-12">
+                    <div class="form-check form-switch">
+                        <input asp-for="IsAvailable" class="form-check-input" type="checkbox" />
+                        <label asp-for="IsAvailable" class="form-check-label">Available for donation</label>
+                    </div>
+                </div>
+            </div>
+            <hr class="my-4" />
+            <div class="d-flex gap-2">
+                <button type="submit" class="btn btn-blood px-4">
+                    <i class="fas fa-save me-2"></i> Save Changes
+                </button>
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+            </div>
+        </form>
+    </div>
+</div>
+
+@section Scripts {
+    @await Html.PartialAsync("_ValidationScriptsPartial")
+}
